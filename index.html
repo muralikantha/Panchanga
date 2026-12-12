@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ಮೈಸೂರು ಪಂಚಾಂಗ</title>
+<meta name="claude:search" content="A Kannada Hindu panchanga app for Mysuru covering 2025 to 2035. Pick any date to see its masa, tithi, nakshatra, yoga and karana with upari times, sunrise and sunset, Rahu kala, Yamaganda, Gulika and Amrita kala, ayana, ritu and festivals. Switch between a day view, a week view and a month calendar grid in saffron and maroon. Also called a Hindu almanac or panchangam.">
+<meta name="theme-color" content="#6e2410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ಪಂಚಾಂಗ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC;}@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC;}@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC;}@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-latin-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-26FF;}@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-latin-700.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;}@font-face{font-family:'Noto Sans Kannada';src:url(fonts/sans-latin-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;}@font-face{font-family:'Noto Serif Kannada';src:url(fonts/serif-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC;}@font-face{font-family:'Noto Serif Kannada';src:url(fonts/serif-latin-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17110e);--card:light-dark(#ffffff,#221915);--ink:light-dark(#22180f,#f3e8da);--mut:light-dark(#6e5d4d,#b9a794);--line:light-dark(#e8dccb,#3a2c24);--mar:light-dark(#7f2710,#e9a07a);--band:#6e2410;--sf:light-dark(#d9730b,#f2a23c);--fes:light-dark(#ffe8cc,#3d2715);--pur:light-dark(#fff8d6,#3a3216);--ama:light-dark(#eef1f7,#1f2430);--rk:light-dark(#6d28d9,#c4a5ff);--am:light-dark(#0f766e,#5fd3c4);--nk:light-dark(#11704a,#7fd9a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans Kannada',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.up{color:var(--sf);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff3dc;border-bottom:5px solid #d79a2b}
+.hw{max-width:1240px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(26px,4vw,38px)/1.05 'Noto Serif Kannada',serif;margin:0}
+.sub{font-size:14px;color:#ffd9a3}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:#4f190a;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:#ffe2bd;padding:8px 14px;min-height:44px;border-radius:8px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff3dc;color:#6e2410}
+.nb{border:1px solid #b45a2a;background:#8a3414;color:#fff3dc;min-width:44px;min-height:44px;border-radius:10px;cursor:pointer;font-weight:700;padding:0 12px}
+.nb:hover{background:#a0401a}
+@media(max-width:600px){.ctl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;width:100%}.seg{grid-column:1/-1}.seg button{flex:1}#prev{grid-column:1;grid-row:2}#dp{grid-row:2}#next{grid-row:2}#today{grid-row:2}h1{font-size:26px}.sub{font-size:13px}}
+input[type=date]{min-height:44px;border-radius:10px;border:1px solid #b45a2a;background:#fff3dc;color:#3b1406;padding:0 10px;font-size:16px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+</style>
+<header><div class="hw">
+<div><h1>ಮೈಸೂರು ಪಂಚಾಂಗ</h1><div class="sub">ಚಾಂದ್ರಮಾನ ಅಮಾಂತ • ದೃಕ್ ಗಣಿತ, ಲಾಹಿರಿ ಅಯನಾಂಶ • ೨೦೨೫–೨೦೩೫</div></div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="ನೋಟ"><button id="vd" data-v="day">ದಿನ</button><button id="vw" data-v="week">ವಾರ</button><button id="vm" data-v="month">ತಿಂಗಳು</button></div>
+<button class="nb" id="prev" aria-label="ಹಿಂದೆ">‹</button>
+<input type="date" id="dp" min="2025-01-01" max="2035-12-31" aria-label="ದಿನಾಂಕ ಆಯ್ಕೆ">
+<button class="nb" id="next" aria-label="ಮುಂದೆ">›</button>
+<button class="nb" id="today">ಇಂದು</button>
+</div></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:18px 16px 40px}
+.ttl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 14px}
+.ttl h2{font:700 clamp(22px,3vw,30px)/1.15 'Noto Serif Kannada',serif;margin:0;color:var(--mar)}
+.ttl span{color:var(--mut);font-size:15px}
+.load{padding:60px 0;text-align:center;color:var(--mut)}
+/* day */
+.hero{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:18px 26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;align-items:center}
+.hero.fes{background:var(--fes);box-shadow:inset 6px 0 0 var(--sf)}
+.big{font:700 clamp(64px,10vw,104px)/.9 'Noto Serif Kannada',serif;color:var(--mar);text-align:center}
+.big small{display:block;font:600 15px/1.4 'Noto Sans Kannada';color:var(--mut);margin-top:8px}
+.ht{font:700 clamp(24px,3.4vw,34px)/1.15 'Noto Sans Kannada';margin:0}
+.hs{color:var(--mut);margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:light-dark(#f6ecdd,#33241c);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600}
+.chip.f{background:var(--sf);color:#fff}
+.chip.m{background:light-dark(#efe4d4,#3a2a20);color:var(--mar)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 10px;font-size:17px;color:var(--mar)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row b{font-weight:600;color:var(--mut)}
+.row .v{font-weight:600}
+.row .s{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.tl{position:relative;height:56px;border-radius:10px;background:linear-gradient(90deg,#ffe3a6,#ffd27a 50%,#ffb76b);margin:6px 0 4px;overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;text-align:center;line-height:1.1;padding:0 2px}
+.tl .now{width:3px;background:#b91c1c;padding:0}
+.tll{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.k{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+</style>
+<main id="app"><div class="load">ಪಂಚಾಂಗ ಮಾಹಿತಿ ತೆರೆಯುತ್ತಿದೆ…</div></main>
+
+<style>
+/* week */
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:start;font-size:14px;line-height:1.5;display:block;width:100%}
+.wc:hover{border-color:var(--sf)}
+.wc.fes{background:var(--fes);box-shadow:inset 5px 0 0 var(--sf)}
+.wc.pur{background:var(--pur)}.wc.ama{background:var(--ama)}
+.wc.sel{outline:3px solid var(--sf);outline-offset:-1px}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.wh strong{font-size:26px;color:var(--mar);line-height:1}
+.wh span{font-size:13px;color:var(--mut);text-align:end}
+.tn{font-weight:700;font-size:16px;color:var(--mar)}
+.nkc{color:var(--nk)}.rkc{color:var(--rk)}.amc{color:var(--am)}
+.fs{font-weight:700;color:light-dark(#9a1b00,#ffb37a)}
+.mn{font-weight:600;color:var(--mut)}
+/* month */
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden}
+.mh{background:#9a3412;color:#fff;font-weight:700;font-size:14px;padding:8px 8px;line-height:1.25}
+.mh.su{background:#b91c1c}
+.mh small{display:block;font-weight:400;font-size:12px;color:#ffe2bd}
+.mc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:118px;padding:6px 7px;font-size:12.5px;line-height:1.35;cursor:pointer;text-align:start;background:none;border-top:0;border-left:0;display:block;width:100%}
+.mc:hover{background:light-dark(#fff7ea,#2c201a)}
+.mc.e{background:light-dark(#f6f3ee,#1b1411);cursor:default}
+.mc.fes{background:var(--fes)}.mc.pur{background:var(--pur)}.mc.ama{background:var(--ama)}
+.mc.sel{outline:3px solid var(--sf);outline-offset:-3px}
+.mc.td .dn{background:var(--mar);color:#fff;border-radius:6px;padding:0 5px}
+.dn{font-weight:700;font-size:18px}
+.su .dn,.mc.su .dn{color:#c81e1e}
+.mc .tn{font-size:13px}
+.mh .sn{display:none}
+.bdg{float:right;font-size:11px;font-weight:600;color:var(--mar);background:light-dark(#f6ecdd,#33241c);border-radius:6px;padding:0 5px}
+@media(max-width:700px){.mc{min-height:76px;padding:4px;font-size:11px}.mc .x{display:none}.mc .mn{display:none}.mc .fs{font-size:10px;line-height:1.2}.mh .ln{display:none}.mh .sn{display:inline}.mc{overflow:hidden;overflow-wrap:anywhere}.mh small{display:none}.mh{font-size:12px;padding:6px 4px}.bdg{display:none}.dn{font-size:15px}.mc .tn{font-size:11.5px}.hero{grid-template-columns:1fr}}
+footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
+</style>
+<footer>ಸ್ಥಳ: ಮೈಸೂರು (12.30° ಉ, 76.64° ಪೂ) • ಸಮಯ IST • ತಿಥಿ = ಸೂರ್ಯೋದಯ ಕಾಲದ ತಿಥಿ • "X ಸಮಯ ಉಪರಿ Y" = ಆ ಸಮಯದವರೆಗೆ X, ನಂತರ Y • ಹಬ್ಬಗಳ ದಿನಾಂಕಗಳು ನಿಯಮಾಧಾರಿತ ಲೆಕ್ಕ; ಆಚರಣೆಗೆ ಸ್ಥಳೀಯ ಪಂಚಾಂಗ ನೋಡಿ.</footer>
+
+<script>
+{
+const MASA=["ಚೈತ್ರ","ವೈಶಾಖ","ಜ್ಯೇಷ್ಠ","ಆಷಾಢ","ಶ್ರಾವಣ","ಭಾದ್ರಪದ","ಆಶ್ವಯುಜ","ಕಾರ್ತಿಕ","ಮಾರ್ಗಶಿರ","ಪುಷ್ಯ","ಮಾಘ","ಫಾಲ್ಗುಣ"];
+const TN=["ಪಾಡ್ಯ","ಬಿದಿಗೆ","ತದಿಗೆ","ಚೌತಿ","ಪಂಚಮಿ","ಷಷ್ಠಿ","ಸಪ್ತಮಿ","ಅಷ್ಟಮಿ","ನವಮಿ","ದಶಮಿ","ಏಕಾದಶಿ","ದ್ವಾದಶಿ","ತ್ರಯೋದಶಿ","ಚತುರ್ದಶಿ"];
+const NAK=["ಅಶ್ವಿನಿ","ಭರಣಿ","ಕೃತ್ತಿಕಾ","ರೋಹಿಣಿ","ಮೃಗಶಿರ","ಆರ್ದ್ರಾ","ಪುನರ್ವಸು","ಪುಷ್ಯ","ಆಶ್ಲೇಷಾ","ಮಘಾ","ಪೂರ್ವ ಫಲ್ಗುಣಿ","ಉತ್ತರ ಫಲ್ಗುಣಿ","ಹಸ್ತ","ಚಿತ್ರಾ","ಸ್ವಾತಿ","ವಿಶಾಖಾ","ಅನುರಾಧಾ","ಜ್ಯೇಷ್ಠಾ","ಮೂಲ","ಪೂರ್ವಾಷಾಢ","ಉತ್ತರಾಷಾಢ","ಶ್ರವಣ","ಧನಿಷ್ಠಾ","ಶತಭಿಷ","ಪೂರ್ವಾಭಾದ್ರ","ಉತ್ತರಾಭಾದ್ರ","ರೇವತಿ"];
+const YOGA=["ವಿಷ್ಕಂಭ","ಪ್ರೀತಿ","ಆಯುಷ್ಮಾನ್","ಸೌಭಾಗ್ಯ","ಶೋಭನ","ಅತಿಗಂಡ","ಸುಕರ್ಮ","ಧೃತಿ","ಶೂಲ","ಗಂಡ","ವೃದ್ಧಿ","ಧ್ರುವ","ವ್ಯಾಘಾತ","ಹರ್ಷಣ","ವಜ್ರ","ಸಿದ್ಧಿ","ವ್ಯತೀಪಾತ","ವರೀಯಾನ್","ಪರಿಘ","ಶಿವ","ಸಿದ್ಧ","ಸಾಧ್ಯ","ಶುಭ","ಶುಕ್ಲ","ಬ್ರಹ್ಮ","ಐಂದ್ರ","ವೈಧೃತಿ"];
+const KC=["ಬವ","ಬಾಲವ","ಕೌಲವ","ತೈತಿಲ","ಗರಜ","ವಣಿಜ","ವಿಷ್ಟಿ"];
+const RITU=["ವಸಂತ","ಗ್ರೀಷ್ಮ","ವರ್ಷ","ಶರದ್","ಹೇಮಂತ","ಶಿಶಿರ"];
+const AYANA=["ಉತ್ತರಾಯಣ","ದಕ್ಷಿಣಾಯನ"];
+const WD=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"];
+const WDS=["ಭಾನು","ಸೋಮ","ಮಂಗಳ","ಬುಧ","ಗುರು","ಶುಕ್ರ","ಶನಿ"];
+const SV=["ಭಾನುವಾಸರ","ಇಂದುವಾಸರ","ಭೌಮವಾಸರ","ಸೌಮ್ಯವಾಸರ","ಗುರುವಾಸರ","ಭೃಗುವಾಸರ","ಸ್ಥಿರವಾಸರ"];
+const GM=["ಜನವರಿ","ಫೆಬ್ರವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"];
+const GMS=["ಜನ","ಫೆಬ್ರ","ಮಾರ್ಚ್","ಏಪ್ರಿ","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗ","ಸೆಪ್ಟೆಂ","ಅಕ್ಟೋ","ನವೆಂ","ಡಿಸೆಂ"];
+const SAMV="ಪ್ರಭವ ವಿಭವ ಶುಕ್ಲ ಪ್ರಮೋದೂತ ಪ್ರಜೋತ್ಪತ್ತಿ ಆಂಗೀರಸ ಶ್ರೀಮುಖ ಭಾವ ಯುವ ಧಾತು ಈಶ್ವರ ಬಹುಧಾನ್ಯ ಪ್ರಮಾಥಿ ವಿಕ್ರಮ ವೃಷ ಚಿತ್ರಭಾನು ಸ್ವಭಾನು ತಾರಣ ಪಾರ್ಥಿವ ವ್ಯಯ ಸರ್ವಜಿತ್ ಸರ್ವಧಾರಿ ವಿರೋಧಿ ವಿಕೃತಿ ಖರ ನಂದನ ವಿಜಯ ಜಯ ಮನ್ಮಥ ದುರ್ಮುಖಿ ಹೇವಿಳಂಬಿ ವಿಳಂಬಿ ವಿಕಾರಿ ಶಾರ್ವರಿ ಪ್ಲವ ಶುಭಕೃತ್ ಶೋಭಕೃತ್ ಕ್ರೋಧಿ ವಿಶ್ವಾವಸು ಪರಾಭವ ಪ್ಲವಂಗ ಕೀಲಕ ಸೌಮ್ಯ ಸಾಧಾರಣ ವಿರೋಧಿಕೃತ್ ಪರಿಧಾವಿ ಪ್ರಮಾದಿ ಆನಂದ ರಾಕ್ಷಸ ನಳ ಪಿಂಗಳ ಕಾಳಯುಕ್ತಿ ಸಿದ್ಧಾರ್ಥಿ ರೌದ್ರಿ ದುರ್ಮತಿ ದುಂದುಭಿ ರುಧಿರೋದ್ಗಾರಿ ರಕ್ತಾಕ್ಷಿ ಕ್ರೋಧನ ಅಕ್ಷಯ".split(" ");
+const RAHU=[8,2,7,5,6,4,3],YAMA=[5,4,3,2,1,7,6],GULI=[7,6,5,4,3,2,1];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const tname=i=>i==14?"ಹುಣ್ಣಿಮೆ":i==29?"ಅಮಾವಾಸ್ಯೆ":(i<15?"ಶುಕ್ಲ ":"ಕೃಷ್ಣ ")+TN[i%15];
+const tsh=i=>i==14?"ಹುಣ್ಣಿಮೆ":i==29?"ಅಮಾವಾಸ್ಯೆ":TN[i%15];
+const kname=k=>k==0?"ಕಿಂಸ್ತುಘ್ನ":k>=57?["ಶಕುನಿ","ಚತುಷ್ಪಾದ","ನಾಗ"][k-57]:KC[(k-1)%7];
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>pad(Math.floor(m/60))+":"+pad(Math.round(m%60));
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+// timestamp: minutes since 1970-01-01 00:00 (IST wall clock)
+const tsDate=t=>{const d=new Date(Date.UTC(1970,0,1)+t*60000);return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())};
+const tsHM=t=>hm(((t%1440)+1440)%1440);
+const at=(t,day)=>{const s=tsDate(t);if(s==day)return tsHM(t);const[,m,d]=s.split("-").map(Number);return GMS[m-1]+" "+d+", "+tsHM(t)};
+const UP=' <span class="up">ಉಪರಿ</span> ';
+const kala=(sr,ss,p)=>{const q=(ss-sr)/8;return[sr+(p-1)*q,sr+p*q]};
+const span=a=>hm(a[0])+"–"+hm(a[1]);
+
+const cache={};
+const load=y=>cache[y]||(cache[y]=fetch("data/"+y+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const m={};for(const r of a)m[r[0]]=r;return m}));
+async function get(dates){const ys=[...new Set(dates.map(s=>+s.slice(0,4)))].filter(y=>y>=2025&&y<=2035);const ms=await Promise.all(ys.map(load));const all=Object.assign({},...ms);return dates.map(s=>all[s]?obj(all[s]):null)}
+function obj(r){const[date,wd,sr,ss,ti,ts,te,ex,nk,ne,yg,ye,kr,ke,am,ma,ad,ay,sv,fs]=r;return{date,wd,sr,ss,ti,ts,te,ex,nk,ne,yg,ye,kr,ke,am,ma,ad,ay,sv,fs,
+  masa:(ad?"ಅಧಿಕ ":"")+MASA[ma],ritu:RITU[Math.floor(ma/2)],fes:fs.some(f=>f[1]),
+  rahu:kala(sr,ss,RAHU[wd]),yama:kala(sr,ss,YAMA[wd]),guli:kala(sr,ss,GULI[wd])}}
+function tithiUp(d){let s=tsh(d.ti)+" "+at(d.te,d.date)+UP;let n=(d.ti+1)%30;
+  if(d.ex.length){d.ex.forEach((e,i)=>{const nx=i+1<d.ex.length?d.ex[i+1][0]:(e[0]+1)%30;s+=tsh(e[0])+" (ಕ್ಷಯ) "+at(e[1],d.date)+UP;n=nx});}
+  return s+tsh(n)}
+const nkUp=d=>NAK[d.nk]+" "+at(d.ne,d.date)+UP+NAK[(d.nk+1)%27];
+const ygUp=d=>YOGA[d.yg]+" "+at(d.ye,d.date)+UP+YOGA[(d.yg+1)%27];
+const krUp=d=>kname(d.kr)+" "+at(d.ke,d.date)+UP+kname((d.kr+1)%60);
+const amTxt=d=>d.am.length?d.am.map(a=>at(a[0],d.date)+"–"+tsHM(a[1])).join(", "):"—";
+const cls=d=>(d.fes?" fes":d.ti==14?" pur":d.ti==29?" ama":"")+(d.wd==0?" su":"");
+const festHtml=d=>d.fs.filter(f=>f[1]).map(f=>`<div class="fs">${esc(f[0])}</div>`).join("")+(d.fs.some(f=>!f[1])?`<div class="mn">${d.fs.filter(f=>!f[1]).map(f=>esc(f[0])).join(" · ")}</div>`:"");
+const gdate=s=>{const d=parse(s);return d.getDate()+" "+GM[d.getMonth()]+" "+d.getFullYear()};
+
+let view="day",cur=new Date();
+try{view=localStorage.getItem("pv")||"day"}catch(e){}
+if(location.hash.slice(1)in{day:1,week:1,month:1})view=location.hash.slice(1);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+cur=today();
+if(cur<new Date(2025,0,1)||cur>new Date(2035,11,31))cur=new Date(2027,0,1);
+const app=document.getElementById("app"),dp=document.getElementById("dp");
+
+function dayView(d){
+  const dur=d.ss-d.sr,pc=m=>((m-d.sr)/dur*100);
+  const seg=(a,c,l)=>`<i style="left:${pc(a[0])}%;width:${pc(a[1])-pc(a[0])}%;background:${c}">${l}</i>`;
+  let bars=seg(d.rahu,"#6d28d9","ರಾಹು")+seg(d.yama,"#7c2d12","ಯಮ")+seg(d.guli,"#0e7490","ಗುಳಿಕ");
+  for(const a of d.am){if(tsDate(a[0])!=d.date)continue;const s=Math.max(d.sr,a[0]%1440),e=Math.min(d.ss,a[1]%1440);if(e>s)bars+=seg([s,e],"#15803d","ಅಮೃತ")}
+  const n=new Date();if(ymd(n)==d.date){const m=n.getHours()*60+n.getMinutes();if(m>d.sr&&m<d.ss)bars+=`<i class="now" style="left:${pc(m)}%"></i>`}
+  return `<div class="hero${d.fes?" fes":""}">
+  <div class="big">${parse(d.date).getDate()}<small>${GM[parse(d.date).getMonth()]} ${d.date.slice(0,4)}</small></div>
+  <div><p class="ht">${tname(d.ti)}</p><div class="hs">${WD[d.wd]} · ${SV[d.wd]} · ${d.masa} ಮಾಸ · ${d.ti<15?"ಶುಕ್ಲ":"ಕೃಷ್ಣ"} ಪಕ್ಷ</div>
+  <div class="chips"><span class="chip m">ಶ್ರೀ ${SAMV[d.sv]} ನಾಮ ಸಂವತ್ಸರ</span><span class="chip m">${AYANA[d.ay]}</span><span class="chip m">${d.ritu} ಋತು</span>${d.fs.map(f=>`<span class="chip${f[1]?" f":""}">${esc(f[0])}</span>`).join("")}</div></div></div>
+  <div class="cols">
+  <div class="box"><h3>ಪಂಚಾಂಗ</h3>
+   <div class="row"><b>ತಿಥಿ</b><div class="v">${tithiUp(d)}<span class="s">ಆರಂಭ: ${at(d.ts,d.date)}</span></div></div>
+   <div class="row"><b>ನಕ್ಷತ್ರ</b><div class="v nkc">${nkUp(d)}</div></div>
+   <div class="row"><b>ಯೋಗ</b><div class="v">${ygUp(d)}</div></div>
+   <div class="row"><b>ಕರಣ</b><div class="v">${krUp(d)}</div></div>
+   <div class="row"><b>ವಾರ</b><div class="v">${WD[d.wd]}<span class="s">${SV[d.wd]}</span></div></div>
+   <div class="row"><b>ಮಾಸ / ಋತು</b><div class="v">${d.masa} · ${d.ritu} ಋತು<span class="s">${AYANA[d.ay]} · ಶ್ರೀ ${SAMV[d.sv]} ಸಂವತ್ಸರ</span></div></div>
+  </div>
+  <div class="box"><h3>ಸೂರ್ಯ ಮತ್ತು ಕಾಲಗಳು</h3>
+   <div class="tll"><span>☀↑ ${hm(d.sr)}</span><span>☀↓ ${hm(d.ss)}</span></div>
+   <div class="tl">${bars}</div>
+   <div class="row"><b>ಸೂರ್ಯೋದಯ</b><div class="v">${hm(d.sr)}</div></div>
+   <div class="row"><b>ಸೂರ್ಯಾಸ್ತ</b><div class="v">${hm(d.ss)}</div></div>
+   <div class="row"><b><span class="k" style="background:#6d28d9"></span>ರಾಹುಕಾಲ</b><div class="v rkc">${span(d.rahu)}</div></div>
+   <div class="row"><b><span class="k" style="background:#7c2d12"></span>ಯಮಗಂಡ</b><div class="v">${span(d.yama)}</div></div>
+   <div class="row"><b><span class="k" style="background:#0e7490"></span>ಗುಳಿಕ</b><div class="v">${span(d.guli)}</div></div>
+   <div class="row"><b><span class="k" style="background:#15803d"></span>ಅಮೃತ ಕಾಲ</b><div class="v amc">${amTxt(d)}</div></div>
+  </div></div>`}
+
+function weekCard(d,sel){
+  return `<button class="wc${cls(d)}${sel?" sel":""}" data-d="${d.date}">
+  <div class="wh"><strong>${parse(d.date).getDate()}</strong><span>${WD[d.wd]} · ${SV[d.wd]}<br>${d.masa} ಮಾಸ</span></div>
+  <div class="tn">${tname(d.ti)}</div>
+  <div>${tithiUp(d)}</div>
+  <div class="nkc">${nkUp(d)}</div>
+  <div><b>ಯೋಗ:</b> ${ygUp(d)}</div><div><b>ಕರಣ:</b> ${krUp(d)}</div>
+  <div>☀↑ ${hm(d.sr)} · ☀↓ ${hm(d.ss)}</div>
+  <div class="rkc"><b>ರಾಹು:</b> ${span(d.rahu)}</div>
+  <div><b>ಯಮಗಂಡ:</b> ${span(d.yama)} · <b>ಗುಳಿಕ:</b> ${span(d.guli)}</div>
+  <div class="amc"><b>ಅಮೃತ:</b> ${amTxt(d)}</div>
+  <div class="mn">${AYANA[d.ay]} · ${d.ritu} ಋತು</div>${festHtml(d)}</button>`}
+
+function monthCell(d,sel,td){
+  return `<button class="mc${cls(d)}${sel?" sel":""}${td?" td":""}" data-d="${d.date}"><span class="bdg">${d.masa}</span><span class="dn">${parse(d.date).getDate()}</span>
+  <div class="tn"><span class="pk">${d.ti==14||d.ti==29?"":d.ti<15?"ಶು. ":"ಕೃ. "}</span>${tsh(d.ti)}</div><div class="x">${tsHM(d.te)!=""?"ಮು: "+at(d.te,d.date):""}</div><div class="x nkc">${NAK[d.nk]}</div><div class="x rkc">ರಾಹು ${span(d.rahu)}</div>${festHtml(d)}</button>`}
+
+let tok=0;
+async function render(){
+  const t=++tok;dp.value=ymd(cur);
+  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.v==view);
+  let dates=[];
+  if(view=="day")dates=[ymd(cur)];
+  else if(view=="week"){const s=addD(cur,-cur.getDay());for(let i=0;i<7;i++)dates.push(ymd(addD(s,i)))}
+  else{const s=new Date(cur.getFullYear(),cur.getMonth(),1),n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();for(let i=0;i<n;i++)dates.push(ymd(addD(s,i)))}
+  let ds;try{ds=await get(dates)}catch(e){app.innerHTML='<div class="load">ಮಾಹಿತಿ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</div>';return}
+  if(t!=tok)return;
+  const sel=ymd(cur),td=ymd(today());
+  if(view=="day"){const d=ds[0];app.innerHTML=d?`<div class="ttl"><h2>${gdate(d.date)}</h2><span>${WD[d.wd]}</span></div>`+dayView(d):'<div class="load">ಈ ದಿನಾಂಕಕ್ಕೆ ಮಾಹಿತಿ ಇಲ್ಲ (೨೦೨೫–೨೦೩೫ ಮಾತ್ರ).</div>';return}
+  const ok=ds.filter(Boolean);if(!ok.length){app.innerHTML='<div class="load">ಈ ಅವಧಿಗೆ ಮಾಹಿತಿ ಇಲ್ಲ.</div>';return}
+  const masas=[...new Set(ok.map(d=>d.masa))].join(" / "),rit=[...new Set(ok.map(d=>d.ritu+" ಋತು"))].join(" / ");
+  if(view=="week"){
+    app.innerHTML=`<div class="ttl"><h2>${gdate(ok[0].date)} – ${gdate(ok[ok.length-1].date)}</h2><span>${masas} ಮಾಸ · ${rit}</span></div><div class="wk">${ok.map(d=>weekCard(d,d.date==sel)).join("")}</div>`;return}
+  const first=ok[0].wd,ws=[0,1,2,3,4,5,6].map(i=>ok.filter(d=>d.wd==i));
+  const head=WD.map((w,i)=>{const a=ws[i],sr=a.reduce((s,d)=>s+d.sr,0)/a.length,ss=a.reduce((s,d)=>s+d.ss,0)/a.length;
+    return `<div class="mh${i==0?" su":""}"><span class="ln">${w}</span><span class="sn">${WDS[i]}</span><small>${SV[i]}<br>ಯಮಗಂಡ ${span(kala(sr,ss,YAMA[i]))}<br>ಗುಳಿಕ ${span(kala(sr,ss,GULI[i]))}</small></div>`}).join("");
+  const cells=Array(first).fill('<div class="mc e"></div>').concat(ok.map(d=>monthCell(d,d.date==sel,d.date==td)));
+  while(cells.length%7)cells.push('<div class="mc e"></div>');
+  app.innerHTML=`<div class="ttl"><h2>${GM[cur.getMonth()]} ${cur.getFullYear()}</h2><span>${masas} ಮಾಸ · ${[...new Set(ok.map(d=>AYANA[d.ay]))].join(" / ")} · ${rit} · ಶ್ರೀ ${[...new Set(ok.map(d=>SAMV[d.sv]))].join(" / ")} ಸಂವತ್ಸರ</span></div><div class="mg">${head}${cells.join("")}</div>`}
+
+function setView(v){view=v;try{localStorage.setItem("pv",v)}catch(e){}render()}
+function shift(dir){
+  let n=view=="day"?addD(cur,dir):view=="week"?addD(cur,7*dir):new Date(cur.getFullYear(),cur.getMonth()+dir,Math.min(cur.getDate(),28));
+  if(n<new Date(2025,0,1)||n>new Date(2035,11,31))return;cur=n;render()}
+for(const b of document.querySelectorAll(".seg button"))b.addEventListener("click",()=>setView(b.dataset.v));
+document.getElementById("prev").addEventListener("click",()=>shift(-1));
+document.getElementById("next").addEventListener("click",()=>shift(1));
+document.getElementById("today").addEventListener("click",()=>{cur=today();if(cur<new Date(2025,0,1)||cur>new Date(2035,11,31))cur=new Date(2027,0,1);render()});
+dp.addEventListener("change",()=>{if(dp.value){cur=parse(dp.value);render()}});
+app.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;cur=parse(b.dataset.d);setView("day");window.scrollTo({top:0})});
+document.addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;if(e.key=="ArrowLeft")shift(-1);if(e.key=="ArrowRight")shift(1)});
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

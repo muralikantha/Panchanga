@@ -1,0 +1,40 @@
+{
+ "name": "ಮೈಸೂರು ಪಂಚಾಂಗ",
+ "short_name": "ಪಂಚಾಂಗ",
+ "description": "Mysuru panchanga 2025–2035: tithi, nakshatra, yoga, karana, Rahu kala and festivals",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fbf6ee",
+ "theme_color": "#6e2410",
+ "lang": "kn",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ಇಂದು",
+   "url": "./index.html#day"
+  },
+  {
+   "name": "ತಿಂಗಳು",
+   "url": "./index.html#month"
+  }
+ ]
+}
